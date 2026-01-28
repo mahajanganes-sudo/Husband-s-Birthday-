@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>To My Future Husband</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600&family=Dancing+Script:wght@500;700&family=Montserrat:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        /* --- ROMANTIC STYLES --- */
+        :root {
+            --bg-color: #1a0b2e; /* Deep purple/night sky */
+            --text-color: #fff;
+            --accent: #d35d6e; /* Dusty Rose */
+            --gold: #f7d794;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: 
+                radial-gradient(white, rgba(255,255,255,.2) 2px, transparent 3px),
+                radial-gradient(white, rgba(255,255,255,.15) 1px, transparent 2px),
+                radial-gradient(white, rgba(255,255,255,.1) 2px, transparent 3px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            color: var(--text-color);
+            font-family: 'Montserrat', sans-serif;
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 500px;
+            height: 85vh;
+            position: relative;
+        }
+
+        /* --- SLIDESHOW MECHANIC --- */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 1.5s ease-in-out, transform 1.5s ease;
+            transform: scale(0.95);
+        }
+
+        .slide.active {
+            opacity: 1;
+            pointer-events: all;
+            transform: scale(1);
+        }
+
+        /* --- TYPOGRAPHY --- */
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: var(--accent);
+            margin-bottom: 10px;
+            text-shadow: 0 0 10px rgba(211, 93, 110, 0.5);
+        }
+
+        h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            color: var(--gold);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #e0d2d2;
+            margin-bottom: 30px;
+            font-weight: 300;
+        }
+
+        /* --- ELEMENTS --- */
+        .btn {
+            background: transparent;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 15px 40px;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 20px;
+            border-radius: 2px;
+        }
+
+        .btn:hover {
+            background: var(--gold);
+            color: var(--bg-color);
+            box-shadow: 0 0 20px rgba(247, 215, 148, 0.4);
+        }
+
+        /* Heartbeat Animation */
+        .heart-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-bottom: 30px;
+        }
+        .heart {
+            background-color: var(--accent);
+            display: inline-block;
+            height: 50px;
+            margin: 0 10px;
+            position: relative;
+            top: 0;
+            transform: rotate(-45deg);
+            width: 50px;
+            animation: heartbeat 1.2s infinite;
+        }
+        .heart:before, .heart:after {
+            content: "";
+            background-color: var(--accent);
+            border-radius: 50%;
+            height: 50px;
+            position: absolute;
+            width: 50px;
+        }
+        .heart:before { top: -25px; left: 0; }
+        .heart:after { left: 25px; top: 0; }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1) rotate(-45deg); }
+            10% { transform: scale(1.1) rotate(-45deg); }
+            20% { transform: scale(1) rotate(-45deg); }
+            30% { transform: scale(1.1) rotate(-45deg); }
+            100% { transform: scale(1) rotate(-45deg); }
+        }
+
+        /* Countdown Box */
+        .countdown {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        .time-box {
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 15px;
+            min-width: 60px;
+        }
+        .time-val { font-size: 1.5rem; font-family: 'Cormorant Garamond'; color: var(--gold); display: block;}
+        .time-label { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 1px;}
+
+        /* Floating Hearts */
+        .floating-heart {
+            position: fixed;
+            color: var(--accent);
+            font-size: 20px;
+            animation: floatUp 4s linear forwards;
+            opacity: 0;
+            z-index: 100;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        /* Music Player UI (Visual Only) */
+        .music-player {
+            position: absolute;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.8rem;
+            opacity: 0.5;
+            letter-spacing: 1px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- SLIDE 1: INTRO -->
+        <div class="slide active" id="slide1">
+            <h2 style="font-size: 1.2rem; letter-spacing: 3px; margin-bottom: 50px;">A LETTER ACROSS THE MILES</h2>
+            <div class="heart-container">
+                <div class="heart"></div>
+            </div>
+            <h1>Happy Birthday, My Love</h1>
+            <p>I know you are spending this day alone.<br>But I want you to close your eyes and feel this...</p>
+            <button class="btn" onclick="nextSlide(2)">Open Letter</button>
+        </div>
+
+        <!-- SLIDE 2: THE MEMORY -->
+        <div class="slide" id="slide2">
+            <h2>Just One Moment</h2>
+            <p>
+                People say you need a lifetime to know someone.<br>
+                We only met <strong>once</strong>.<br><br>
+                But in that one meeting, and in thousands of hours of video calls, pixelated smiles, and frozen screens...<br>
+                I found my forever.
+            </p>
+            <button class="btn" onclick="nextSlide(3)">Keep Reading</button>
+        </div>
+
+        <!-- SLIDE 3: THE PROMISE -->
+        <div class="slide" id="slide3">
+            <h2>The Last Time</h2>
+            <p>
+                This is the <strong>last birthday</strong> you will ever spend without me.<br><br>
+                I can't wait to hug you. Not a digital hug. Not an emoji.<br>
+                A real, warm, never-letting-go hug.
+            </p>
+            <p style="color: var(--gold); font-style: italic;">"I love you more than the distance between us."</p>
+            <button class="btn" onclick="nextSlide(4)">The Countdown</button>
+        </div>
+
+        <!-- SLIDE 4: THE FINALE -->
+        <div class="slide" id="slide4">
+            <h1 style="font-size: 2.5rem;">The wedding</h1>
+            <p>February 22, 2026</p>
+            
+            <div class="countdown">
+                <div class="time-box"><span class="time-val" id="days">00</span><span class="time-label">Days</span></div>
+                <div class="time-box"><span class="time-val" id="hours">00</span><span class="time-label">Hours</span></div>
+                <div class="time-box"><span class="time-val" id="mins">00</span><span class="time-label">Mins</span></div>
+                <div class="time-box"><span class="time-val" id="secs">00</span><span class="time-label">Secs</span></div>
+            </div>
+
+            <p style="margin-top: 30px; font-size: 0.9rem;">Until I become your wife.</p>
+            
+            <button class="btn" style="border-color: var(--accent); color: var(--accent);" onclick="showerLove()">Sending A Kiss 💋</button>
+        </div>
+
+    </div>
+
+    <!-- Music Player Visual -->
+    <div class="music-player">
+        🎶 Playing: Our Song
+    </div>
+
+    <script>
+        // 1. SLIDE NAVIGATION
+        function nextSlide(slideNum) {
+            // Remove active class from current
+            document.querySelector('.slide.active').classList.remove('active');
+            // Add active class to next
+            document.getElementById('slide' + slideNum).classList.add('active');
+            
+            // Add subtle sound effect logic here if desired
+        }
+
+        // 2. COUNTDOWN TIMER
+        const weddingDate = new Date("Feb 22, 2026 00:00:00").getTime();
+
+        setInterval(() => {
+            const now = new Date().getTime();
+            const distance = weddingDate - now;
+
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours;
+            document.getElementById("mins").innerText = minutes;
+            document.getElementById("secs").innerText = seconds;
+        }, 1000);
+
+        // 3. SHOWER LOVE ANIMATION
+        function showerLove() {
+            for(let i = 0; i < 30; i++) {
+                setTimeout(createHeart, i * 100);
+            }
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('floating-heart');
+            heart.innerHTML = Math.random() > 0.5 ? "❤️" : "💋";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.top = "100vh";
+            heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+            heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+            document.body.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
